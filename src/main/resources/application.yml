@@ -1,0 +1,64 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: admin-rbac-base
+  # 可选：把本机数据库密码等敏感配置写进 application-local.yml（不入库），这里自动加载
+  config:
+    import: optional:classpath:application-local.yml
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # 默认连本机 MySQL；需要的话可用环境变量 DB_HOST/DB_PORT/DB_USERNAME/DB_PASSWORD 覆盖
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:admin_rbac_base}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      database: 0
+      timeout: 3s
+  jackson:
+    time-zone: Asia/Shanghai
+    date-format: yyyy-MM-dd HH:mm:ss
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    # 开发期打印 SQL，方便对照代码看流程；上线可去掉
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+
+sa-token:
+  # 前端在请求头里带 satoken: <token>
+  token-name: satoken
+  # 会话有效期（秒）：24 小时
+  timeout: 86400
+  # 允许同一账号多端登录，且共用同一 token
+  is-concurrent: true
+  is-share: true
+  token-style: uuid
+  is-log: false
+  # 接口型服务，只从请求头读 token
+  is-read-cookie: false
+  is-read-header: true
+
+springdoc:
+  api-docs:
+    enabled: true
+
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+
+# 日志同时输出到控制台和文件，方便出问题时查看堆栈
+logging:
+  file:
+    name: logs/admin-rbac-base.log
+  level:
+    root: info

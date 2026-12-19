@@ -1,0 +1,26 @@
+# 构建产物
+target/
+*.jar
+*.war
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# 本机私有配置（数据库密码等）
+src/main/resources/application-local.yml
+
+# 日志与临时文件
+logs/
+*.log
+*.tmp
+.DS_Store
+
+# 前端
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
