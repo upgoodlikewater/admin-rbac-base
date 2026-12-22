@@ -26,7 +26,7 @@ spring:
 mybatis-plus:
   configuration:
     map-underscore-to-camel-case: true
-    # 开发期打印 SQL，方便对照代码看流程；上线可去掉
+    # 开发期打印 SQL 日志，生产环境可关闭
     log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
   global-config:
     banner: false

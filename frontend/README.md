@@ -1,6 +1,6 @@
 # admin-rbac-base 前端
 
-作品一 `admin-rbac-base` 配套的前端页面（Vue 3 + Vite + Element Plus + vue-router + axios），**只对接本项目的后端接口**。
+admin-rbac-base 的前端页面（Vue 3 + Vite + Element Plus + vue-router + axios），**只对接本项目的后端接口**。
 
 ## 目录
 
@@ -37,9 +37,9 @@ npm run dev
 
 浏览器打开 http://localhost:5173 。开发环境下 `/auth` 和 `/system` 由 Vite 代理到 `http://localhost:8080`，不用处理跨域。
 
-演示账号：`admin / Admin@123`（全部功能）、`operator / Operator@123`（只读用户列表 + 操作日志，能直观看到按钮权限被隐藏）。
+演示账号：`admin / Admin@123`（全部功能）、`operator / Operator@123`（只读用户列表 + 操作日志，仅显示有权限的菜单与按钮）。
 
-## 权限是怎么体现在页面上的
+## 页面权限控制
 
 - 侧边栏菜单：来自登录后 `/auth/me` 返回的 `menus`，后端已按角色过滤，前端不再硬编码菜单。
 - 按钮级：`v-if="auth.hasPerm('system:user:add')"`，管理员返回 `*` 全通过，普通角色只显示自己有的按钮。

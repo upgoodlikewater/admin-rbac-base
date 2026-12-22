@@ -2,7 +2,7 @@
   <div>
     <el-card shadow="never">
       <h2 class="welcome">欢迎，{{ user?.nickname || user?.username }}</h2>
-      <p class="desc">这是作品一「admin-rbac-base」：通用后台管理底座（RBAC 权限 + 操作日志）。</p>
+      <p class="desc">admin-rbac-base：通用后台管理底座（RBAC 权限 + 操作日志）。</p>
       <el-descriptions :column="2" border>
         <el-descriptions-item label="账号">{{ user?.username }}</el-descriptions-item>
         <el-descriptions-item label="昵称">{{ user?.nickname }}</el-descriptions-item>
